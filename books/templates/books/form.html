@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{# 작성(create) / 수정(update) 공용 폼: context 에 book 이 있으면 수정 모드 #}
+{% block title %}{% if book %}포스트 수정{% else %}새 포스트{% endif %} | ThRead{% endblock title %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'books/css/form.css' %}" />
+{% endblock style %}
+
+{% block content %}
+  <section class="book-form-section py-5">
+    <div class="container">
+      <div class="book-form-header">
+        <h2 class="section-title">{% if book %}포스트 수정{% else %}새 포스트 작성{% endif %}</h2>
+        <p class="section-subtitle">읽은 책을 기록하고 ThRead 사용자들과 나눠 보세요</p>
+      </div>
+
+      <form
+        action="{% if book %}{% url 'books:update' book.pk %}{% else %}{% url 'books:create' %}{% endif %}"
+        method="POST"
+        enctype="multipart/form-data"
+        class="book-form"
+      >
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row g-5">
+          <!-- 왼쪽: 표지 미리보기 + 업로드 -->
+          <div class="col-12 col-md-4">
+            <div class="cover-field">
+              {% if book.cover %}
+                <img src="{{ book.cover.url }}" id="coverPreview" class="cover-preview" alt="표지 미리보기" />
+              {% else %}
+                <img src="{% static 'books/img/no_image.svg' %}" id="coverPreview" class="cover-preview" alt="표지 미리보기" />
+              {% endif %}
+              <label for="{{ form.cover.id_for_label }}" class="form-label">{{ form.cover.label }}</label>
+              {{ form.cover }}
+              {% for error in form.cover.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- 오른쪽: 나머지 입력 필드 -->
+          <div class="col-12 col-md-8">
+            {% for field in form %}
+              {% if field.name != 'cover' %}
+                <div class="mb-4">
+                  <label for="{{ field.id_for_label }}" class="form-label">
+                    {{ field.label }}
+                    {% if field.field.required %}<span class="required">*</span>{% endif %}
+                  </label>
+                  {{ field }}
+                  {% for error in field.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-actions">
+          {% if book %}
+            <a href="{% url 'books:detail' book.pk %}" class="btn-round">취소</a>
+          {% else %}
+            <a href="{% url 'books:index' %}" class="btn-round">취소</a>
+          {% endif %}
+          <button type="submit" class="btn-round is-primary">
+            {% if book %}수정하기{% else %}등록하기{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock content %}
+
+{% block script %}
+  <script src="{% static 'books/js/cover_preview.js' %}"></script>
+{% endblock script %}

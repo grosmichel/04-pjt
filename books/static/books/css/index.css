@@ -1,0 +1,194 @@
+/* books/index.html 전용 스타일 (폰트는 static/css/style.css 에서 정의) */
+
+/* ===== 추천 도서 (recommendation) ===== */
+.recommendation {
+  color: #333;
+}
+
+.recommendation-container {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.recommendation .section-title {
+  flex-shrink: 0;
+  margin: 0;
+  font-family: "GmarketSansTTFMedium", sans-serif;
+}
+
+#recommendationCarousel {
+  flex: 1;
+  min-width: 0;
+  padding-right: 40px;
+}
+
+.recommendation .book-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* 도서 전체가 상세 페이지 링크 (a.book) */
+.recommendation .book {
+  display: block;
+  width: 150px;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.recommendation .book img {
+  width: 150px;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recommendation .book:hover img {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.recommendation .book:hover p {
+  color: #fe4a51;
+}
+
+/* 긴 도서 제목은 두 줄까지만 표시 */
+.recommendation .book p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 12px;
+  margin-bottom: 0;
+  line-height: 24px;
+  min-height: 48px;
+  word-break: keep-all;
+}
+
+#recommendationCarousel .carousel-control-next {
+  width: 36px;
+}
+
+.recommendation .next-arrow {
+  color: #333;
+  font-size: 32px;
+}
+
+.recommendation .empty-message {
+  flex: 1;
+  margin: 0;
+  color: #888;
+  font-family: "SBAggro_L", sans-serif;
+}
+
+/* ===== 사용자 포스트 (user_post) ===== */
+/* 제목과 카드 영역의 너비 및 중앙 정렬 */
+.user-post .user-post-header,
+.user-post > .container {
+  width: 80%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+.user-post .user-post-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.user-post .section-title {
+  font-family: "GmarketSansTTFBold", sans-serif;
+  font-weight: normal;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.user-post .section-subtitle {
+  font-family: "SBAggro_L", sans-serif;
+  font-weight: normal;
+  font-size: 1rem;
+  color: #888;
+  margin-bottom: 0;
+}
+
+.user-post .card {
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 포스트 카드에 마우스를 올리면 살짝 떠오르는 효과 (빈 카드 제외) */
+.user-post .card:not(.is-empty):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.user-post .card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 도서 표지가 잘리지 않도록 contain + 배경 처리 */
+.user-post .card-img-top {
+  height: 220px;
+  object-fit: contain;
+  background-color: #f1f1f1;
+}
+
+.user-post .card-title {
+  font-family: "SBAggro_M", sans-serif;
+  font-weight: normal;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.user-post .card-text {
+  font-family: "SBAggro_L", sans-serif;
+  font-weight: normal;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #666;
+  margin-bottom: 0;
+}
+
+.user-post .card-footer {
+  font-family: "SBAggro_L", sans-serif;
+}
+
+.user-post .post-rating {
+  color: #fe4a51;
+}
+
+/* 포스트가 없을 때 보여주는 빈 카드 */
+.user-post .card.is-empty {
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.user-post .card.is-empty .card-title,
+.user-post .card.is-empty .card-text {
+  color: #aaa;
+}
+
+/* 페이지 번호 */
+.user-post .pagination .page-link {
+  border: none;
+  background-color: transparent;
+  color: #333;
+}
+
+.user-post .pagination .page-item.active .page-link {
+  color: #fe4a51;
+  font-weight: bold;
+}
+
+/* 작은 화면에서는 제목 아래에 책 목록 배치 */
+@media (max-width: 575.98px) {
+  .recommendation-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

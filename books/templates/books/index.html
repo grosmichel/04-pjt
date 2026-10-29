@@ -1,1 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'books/css/index.css' %}" />
+{% endblock style %}
+
+{% block content %}
+  {% include "books/components/recommendation.html" %}
+  {% include "books/components/user_post.html" %}
+{% endblock content %}

@@ -4,8 +4,16 @@
   src: url("../assets/fonts/SBAggroOTF_L.ttf") format("truetype");
 }
 @font-face {
+  font-family: "SBAggro_M";
+  src: url("../assets/fonts/SBAggroOTF_M.ttf") format("truetype");
+}
+@font-face {
   font-family: "GmarketSansTTFMedium";
   src: url("../assets/fonts/GmarketSansTTFMedium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "GmarketSansTTFBold";
+  src: url("../assets/fonts/GmarketSansTTFBold.ttf") format("truetype");
 }
 
 /* Navbar 관련 스타일 */

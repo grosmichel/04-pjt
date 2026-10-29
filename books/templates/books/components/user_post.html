@@ -1,0 +1,67 @@
+{% load static %}
+{# 사용자 포스트 섹션: 사용자가 등록한 도서를 카드로 출력, 없으면 빈 카드 표시 #}
+<section id="user-post" class="user-post py-5 bg-light">
+  <div class="user-post-header">
+    <h3 class="section-title">지금 이 쓰레드</h3>
+    <p class="section-subtitle">ThRead 사용자들이 최근 작성한 포스트입니다</p>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      {% for post in page_obj %}
+        <div class="col-12 col-sm-4 mb-4">
+          <div class="card h-100">
+            {% if post.cover %}
+              <img src="{{ post.cover.url }}" class="card-img-top" alt="{{ post.title }} 표지" />
+            {% else %}
+              <img src="{% static 'books/img/no_image.svg' %}" class="card-img-top" alt="기본 표지 이미지" />
+            {% endif %}
+            <div class="card-body">
+              <h4 class="card-title">
+                <a href="{% url 'books:detail' post.pk %}" class="stretched-link">
+                  {{ post.title }}
+                </a>
+              </h4>
+              <p class="card-text">{{ post.description|truncatechars:80 }}</p>
+            </div>
+            <div class="card-footer mt-auto">
+              {{ post.author }} | <span class="post-rating">★ {{ post.user_rating }}</span>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        {% for _ in empty_slots %}
+          <div class="col-12 col-sm-4 mb-4">
+            <div class="card h-100 is-empty">
+              <img src="{% static 'books/img/no_image.svg' %}" class="card-img-top" alt="기본 이미지" />
+              <div class="card-body">
+                <h4 class="card-title">아직 작성된 포스트가 없습니다</h4>
+                <p class="card-text">첫 번째 포스트를 남겨 보세요.</p>
+              </div>
+              <div class="card-footer mt-auto">&nbsp;</div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <!-- Pagination -->
+    <nav aria-label="포스트 페이지 이동">
+      <ul class="pagination justify-content-center mt-4">
+        {% for num in page_obj.paginator.page_range %}
+          {% if num == page_obj.number %}
+            <li class="page-item active">
+              <a class="page-link" href="?page={{ num }}#user-post" aria-current="page">{{ num }}</a>
+            </li>
+          {% else %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ num }}#user-post">{{ num }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+</section>

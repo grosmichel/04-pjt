@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ book.title }} | ThRead{% endblock title %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'books/css/detail.css' %}" />
+{% endblock style %}
+
+{% block content %}
+  <!-- 상단: 표지 + 기본 정보 (표지 이미지를 흐리게 깐 배경 위에 배치) -->
+  <section
+    class="detail-hero"
+    {% if book.cover %}style="--cover-url: url('{{ book.cover.url }}')"{% endif %}
+  >
+    <div class="container detail-hero-inner">
+      {% if book.cover %}
+        <img src="{{ book.cover.url }}" class="detail-cover" alt="{{ book.title }} 표지" />
+      {% else %}
+        <img src="{% static 'books/img/no_image.svg' %}" class="detail-cover" alt="기본 표지 이미지" />
+      {% endif %}
+
+      <div class="detail-info">
+        {% if book.control_no %}
+          <span class="detail-badge">이달의 추천 도서</span>
+        {% else %}
+          <span class="detail-badge is-post">사용자 포스트</span>
+        {% endif %}
+
+        <h2 class="detail-title">{{ book.title }}</h2>
+
+        <p class="detail-meta">
+          {{ book.author }}
+          {% if book.publisher %}
+            <span class="divider">|</span> {{ book.publisher }}
+          {% endif %}
+        </p>
+
+        <div class="detail-rating" aria-label="평점 {{ book.user_rating }}점">
+          {% for i in "12345" %}
+            {% if forloop.counter <= book.user_rating %}
+              <span class="star is-filled">★</span>
+            {% else %}
+              <span class="star">★</span>  
+            {% endif %}
+          {% endfor %}
+          <span class="rating-text">{{ book.user_rating }} / 5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단: 책 소개 -->
+  <section class="detail-body py-5">
+    <div class="container">
+      <h3 class="section-title">책 소개</h3>
+      {% if book.description %}
+        <p class="detail-description">{{ book.description|linebreaksbr }}</p>
+      {% else %}
+        <p class="detail-description is-empty">등록된 소개글이 없습니다.</p>
+      {% endif %}
+
+      <div class="detail-actions">
+        <a href="{% url 'books:index' %}#user-post" class="btn-back">← 목록으로</a>
+        {# 수정/삭제는 로그인한 사용자 + 사용자 포스트(추천 도서 제외)만 #}
+        {% if user.is_authenticated and not book.control_no %}
+          <a href="{% url 'books:update' book.pk %}" class="btn-back">수정</a>
+          <button type="button" class="btn-back is-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            삭제
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% if user.is_authenticated and not book.control_no %}
+    <!-- 삭제 확인 모달 -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content delete-modal">
+          <div class="modal-body">
+            <h5 class="modal-title" id="deleteModalLabel">포스트를 삭제할까요?</h5>
+            <p>「{{ book.title }}」 포스트가 삭제되며, 되돌릴 수 없습니다.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-back" data-bs-dismiss="modal">취소</button>
+            <form action="{% url 'books:delete' book.pk %}" method="POST">
+              {% csrf_token %}
+              <button type="submit" class="btn-back is-danger">삭제</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock content %}
