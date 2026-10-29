@@ -1,0 +1,210 @@
+/* books/detail.html 전용 스타일 (폰트는 static/css/style.css 에서 정의) */
+
+/* ===== 상단: 표지 + 기본 정보 ===== */
+.detail-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0;
+  color: #fff;
+  background-color: #222;
+}
+
+/* 표지 이미지를 흐리게 깔아 배경으로 사용 (--cover-url 은 템플릿에서 지정) */
+.detail-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background-image: var(--cover-url, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(24px) brightness(0.45);
+}
+
+.detail-hero-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.detail-cover {
+  flex-shrink: 0;
+  width: 220px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.detail-info {
+  min-width: 0;
+}
+
+.detail-badge {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #fe4a51;
+  font-family: "SBAggro_L", sans-serif;
+  font-size: 0.85rem;
+}
+
+.detail-badge.is-post {
+  background-color: transparent;
+  border: 1px solid #fe4a51;
+  color: #fe4a51;
+}
+
+.detail-title {
+  margin-bottom: 16px;
+  font-family: "GmarketSansTTFBold", sans-serif;
+  font-size: 2rem;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.detail-meta {
+  margin-bottom: 20px;
+  font-family: "SBAggro_L", sans-serif;
+  color: #ddd;
+}
+
+.detail-meta .divider {
+  margin: 0 8px;
+  color: #888;
+}
+
+/* 평점 별: 기본은 회색, is-filled 이면 강조색 */
+.detail-rating .star {
+  font-size: 1.5rem;
+  color: #666;
+}
+
+.detail-rating .star.is-filled {
+  color: #fe4a51;
+}
+
+.detail-rating .rating-text {
+  margin-left: 8px;
+  font-family: "SBAggro_L", sans-serif;
+  color: #ccc;
+}
+
+/* ===== 하단: 책 소개 ===== */
+.detail-body {
+  color: #333;
+}
+
+.detail-body .container {
+  max-width: 800px;
+}
+
+.detail-body .section-title {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #fe4a51;
+  font-family: "GmarketSansTTFMedium", sans-serif;
+  font-size: 1.3rem;
+}
+
+.detail-description {
+  line-height: 1.9;
+  word-break: keep-all;
+  white-space: normal;
+}
+
+.detail-description.is-empty {
+  color: #aaa;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.btn-back {
+  display: inline-block;
+  padding: 10px 28px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #333;
+  text-decoration: none;
+  font-family: "SBAggro_L", sans-serif;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-back:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+.btn-back.is-danger {
+  border-color: #fe4a51;
+  color: #fe4a51;
+}
+
+.btn-back.is-danger:hover {
+  background-color: #fe4a51;
+  color: #fff;
+}
+
+/* 삭제 확인 모달 */
+.delete-modal {
+  border: none;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.delete-modal .modal-body {
+  padding: 32px 24px 8px;
+}
+
+.delete-modal .modal-title {
+  margin-bottom: 12px;
+  font-family: "GmarketSansTTFMedium", sans-serif;
+}
+
+.delete-modal .modal-body p {
+  margin-bottom: 0;
+  color: #666;
+  font-family: "SBAggro_L", sans-serif;
+  word-break: keep-all;
+}
+
+.delete-modal .modal-footer {
+  justify-content: center;
+  gap: 8px;
+  border-top: none;
+  padding-bottom: 24px;
+}
+
+.delete-modal .modal-footer form {
+  margin: 0;
+}
+
+/* 작은 화면에서는 표지 아래에 정보 배치 */
+@media (max-width: 575.98px) {
+  .detail-hero {
+    padding: 40px 0;
+  }
+
+  .detail-hero-inner {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .detail-cover {
+    width: 160px;
+    height: 232px;
+  }
+
+  .detail-title {
+    font-size: 1.5rem;
+  }
+}

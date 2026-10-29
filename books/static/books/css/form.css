@@ -1,0 +1,106 @@
+/* books/form.html (작성/수정 공용) 전용 스타일 */
+
+.book-form-section {
+  color: #333;
+}
+
+.book-form-section .container {
+  max-width: 960px;
+}
+
+.book-form-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.book-form-header .section-title {
+  font-family: "GmarketSansTTFBold", sans-serif;
+  font-weight: normal;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.book-form-header .section-subtitle {
+  font-family: "SBAggro_L", sans-serif;
+  color: #888;
+  margin-bottom: 0;
+}
+
+.book-form .form-label {
+  font-family: "SBAggro_M", sans-serif;
+  font-size: 0.95rem;
+}
+
+.book-form .required {
+  color: #fe4a51;
+}
+
+.book-form .form-control:focus,
+.book-form .form-select:focus {
+  border-color: #fe4a51;
+  box-shadow: 0 0 0 0.2rem rgba(254, 74, 81, 0.2);
+}
+
+/* 평점 셀렉트의 별 색상 */
+.book-form select[name="user_rating"] {
+  color: #fe4a51;
+  letter-spacing: 2px;
+}
+
+/* 표지 미리보기 */
+.cover-field {
+  text-align: center;
+}
+
+.cover-preview {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 3 / 4.4;
+  margin: 0 auto 16px;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #f1f1f1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.cover-field .form-label {
+  display: block;
+  text-align: left;
+}
+
+/* 하단 버튼 */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.btn-round {
+  display: inline-block;
+  padding: 10px 28px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #333;
+  text-decoration: none;
+  font-family: "SBAggro_L", sans-serif;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-round:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+.btn-round.is-primary {
+  border-color: #fe4a51;
+  background-color: #fe4a51;
+  color: #fff;
+}
+
+.btn-round.is-primary:hover {
+  background-color: #e43c43;
+  border-color: #e43c43;
+}

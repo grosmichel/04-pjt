@@ -1,0 +1,50 @@
+{% load static %}
+{# 추천 도서 섹션: seed 도서를 BOOKS_PER_SLIDE 권씩 나눈 캐러셀 #}
+<section class="recommendation py-5">
+  <div class="container recommendation-container">
+    <h3 class="section-title">이달의 추천 도서</h3>
+
+    {% if recommendation_slides %}
+      <div
+        id="recommendationCarousel"
+        class="carousel slide"
+        data-bs-ride="carousel"
+        data-bs-interval="3000"
+      >
+        <div class="carousel-inner">
+          {% for slide in recommendation_slides %}
+            <div class="carousel-item{% if forloop.first %} active{% endif %}">
+              <div class="book-list">
+                {% for book in slide %}
+                  <a class="book" href="{% url 'books:detail' book.pk %}">
+                    {% if book.cover %}
+                      <img src="{{ book.cover.url }}" alt="{{ book.title }} 표지" />
+                    {% else %}
+                      <img src="{% static 'books/img/no_image.svg' %}" alt="기본 표지 이미지" />
+                    {% endif %}
+                    <p title="{{ book.title }}">{{ book.title }}</p>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if recommendation_slides|length > 1 %}
+          <!-- 다음 슬라이드로 이동하는 버튼 -->
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#recommendationCarousel"
+            data-bs-slide="next"
+          >
+            <span class="next-arrow" aria-hidden="true">❯</span>
+            <span class="visually-hidden">다음 슬라이드</span>
+          </button>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="empty-message">아직 등록된 추천 도서가 없습니다.</p>
+    {% endif %}
+  </div>
+</section>
