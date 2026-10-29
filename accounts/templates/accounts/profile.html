@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="container py-4">
+  <h1 class="mb-3">{{ member.username }}님의 프로필</h1>
+  <hr>
+  <p>아이디: {{ member.username }}</p>
+  <p>이메일: {{ member.email|default:"미입력" }}</p>
+  <p>이름: {{ member.get_full_name|default:"미입력" }}</p>
+  <p>가입일: {{ member.date_joined|date:"Y년 m월 d일" }}</p>
+  <div class="d-flex gap-2">
+    <a class="btn btn-secondary btn-sm" href="{% url 'accounts:edit' %}">회원정보 수정</a>
+    <form action="{% url 'accounts:delete' %}" method="POST">
+      {% csrf_token %}
+      <button class="btn btn-danger btn-sm" type="submit">회원탈퇴</button>
+    </form>
+  </div>
+  <hr>
+  <a class="btn btn-primary btn-sm" href="{% url 'books:index' %}">Back</a>
+</main>
+{% endblock content %}

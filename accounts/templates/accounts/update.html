@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>회원정보 페이지</h1>
-<form action="{% url "accounts:update" %}" method='POST'>
+<h1>회원정보 수정</h1>
+<form action="{% url "accounts:edit" %}" method='POST'>
   {% csrf_token %}
   {{form}}
   <input type="submit" value='UPDATE'>
 </form>
+<a href="{% url 'accounts:profile' %}">돌아가기</a>
 {% endblock content %}

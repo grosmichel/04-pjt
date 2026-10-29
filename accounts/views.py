@@ -42,12 +42,23 @@ def signup(request):
     return render(request,'accounts/signup.html',context)
 
 @login_required
+def my_page(request):
+    # base.html의 기존 MY PAGE 링크를 유지하면서 상세 페이지로 이동한다.
+    if request.method == 'POST':
+        return update(request)
+    return redirect('accounts:profile')
+
+@login_required
+def profile(request):
+    return render(request, 'accounts/profile.html', {'member': request.user})
+
+@login_required
 def update(request):
     if request.method == 'POST':
         form = CstmChange(request.POST,instance=request.user)
         if form.is_valid():
             form.save()
-            return redirect(home)
+            return redirect('accounts:profile')
     else:
         form = CstmChange(instance=request.user)
 
