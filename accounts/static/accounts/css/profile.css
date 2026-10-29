@@ -1,0 +1,50 @@
+/* books 앱처럼 공통 레이아웃 위에 페이지 전용 스타일을 적용한다. */
+.main-navbar {
+  background-color: #198754;
+}
+
+.main-navbar .navbar-brand,
+.main-navbar .nav-link {
+  font-family: inherit;
+}
+
+.main-navbar .read {
+  color: #fff;
+}
+
+.main-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link:focus {
+  color: #fff;
+}
+
+.profile-page {
+  padding-top: 24px;
+  padding-bottom: 48px;
+  color: #343a40;
+}
+
+.profile-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.profile-page hr {
+  margin: 16px 0;
+  border-color: #dee2e6;
+  opacity: 1;
+}
+
+.profile-page p {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.profile-form {
+  max-width: 640px;
+}

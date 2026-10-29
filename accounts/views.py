@@ -3,9 +3,10 @@ from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth import login as log_in, logout as log_out, update_session_auth_hash
 from .forms import CstmCreate, CstmChange
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 
 # url
-home = '/admin'
+home = 'books:index'
 
 # Create your views here.
 def login(request):
@@ -42,13 +43,6 @@ def signup(request):
     return render(request,'accounts/signup.html',context)
 
 @login_required
-def my_page(request):
-    # base.html의 기존 MY PAGE 링크를 유지하면서 상세 페이지로 이동한다.
-    if request.method == 'POST':
-        return update(request)
-    return redirect('accounts:profile')
-
-@login_required
 def profile(request):
     return render(request, 'accounts/profile.html', {'member': request.user})
 
@@ -68,8 +62,10 @@ def update(request):
     return render(request,'accounts/update.html',context)
 
 @login_required
+@require_POST
 def delete(request):
     request.user.delete()
+    log_out(request)
     return redirect(home)
 
 @login_required

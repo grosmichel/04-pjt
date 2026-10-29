@@ -1,15 +1,26 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ member.username }}님의 프로필 | ThRead{% endblock title %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'accounts/css/profile.css' %}">
+{% endblock style %}
 
 {% block content %}
-<main class="container py-4">
-  <h1 class="mb-3">{{ member.username }}님의 프로필</h1>
+<main class="container profile-page">
+  <h1 class="profile-title">{{ member.username }}님의 프로필</h1>
   <hr>
   <p>아이디: {{ member.username }}</p>
   <p>이메일: {{ member.email|default:"미입력" }}</p>
   <p>이름: {{ member.get_full_name|default:"미입력" }}</p>
-  <p>가입일: {{ member.date_joined|date:"Y년 m월 d일" }}</p>
+  <p>성별: {{ member.get_gender_display|default:"미입력" }}</p>
+  <p>나이: {{ member.age|default_if_none:"미입력" }}</p>
+  <p>주간 평균 독서 시간: {% if member.weekly_reading_hours != None %}{{ member.weekly_reading_hours|floatformat:"-1" }}시간{% else %}미입력{% endif %}</p>
+  <p>연간 독서량: {% if member.annual_reading_count != None %}{{ member.annual_reading_count }}권{% else %}미입력{% endif %}</p>
+  <p>관심 장르: {{ member.favorite_genre|default:"미입력" }}</p>
   <div class="d-flex gap-2">
-    <a class="btn btn-secondary btn-sm" href="{% url 'accounts:edit' %}">회원정보 수정</a>
+    <a class="btn btn-secondary btn-sm" href="{% url 'accounts:update' %}">회원정보 수정</a>
     <form action="{% url 'accounts:delete' %}" method="POST">
       {% csrf_token %}
       <button class="btn btn-danger btn-sm" type="submit">회원탈퇴</button>
