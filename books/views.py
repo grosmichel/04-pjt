@@ -3,16 +3,16 @@ from .models import Book
 
 # Create your views here.
 def index(request):
-    pass
+    render(request, 'books/index.html')
 
 def detail(request):
     pass
 
-def gi(request):
+def create(request):
     pass
 
 def update(request):
     pass
 
-def delte(request):
+def delete(request):
     pass

@@ -10,12 +10,8 @@
 
 /* Navbar 관련 스타일 */
 .main-navbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
   z-index: 1000;
-  background-color: transparent;
+  background-color: #222;
 }
 
 .main-navbar .navbar-brand {
