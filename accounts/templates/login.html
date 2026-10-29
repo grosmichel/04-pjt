@@ -6,6 +6,7 @@
   <title>Document</title>
 </head>
 <body>
+  <h1>로그인 페이지</h1>
   <form action="{% url "accounts:login" %}" method='POST'>
     {% csrf_token %}
     {{form}}
