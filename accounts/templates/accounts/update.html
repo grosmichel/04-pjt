@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>회원정보 수정 페이지</h1>
+<form action="{% url "accounts:update" %}" method='POST'>
+  {% csrf_token %}
+  {{form}}
+  <input type="submit" value='UPDATE'>
+</form>
+{% endblock content %}

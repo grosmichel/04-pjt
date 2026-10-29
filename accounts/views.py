@@ -1,7 +1,8 @@
 from django.shortcuts import render,redirect
-from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth import login as log_in, logout as log_out
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from django.contrib.auth import login as log_in, logout as log_out, update_session_auth_hash
 from .forms import CstmCreate, CstmChange
+from django.contrib.auth.decorators import login_required
 
 # url
 home = '/admin'
@@ -21,6 +22,7 @@ def login(request):
     }
     return render(request,'accounts/login.html',context)
 
+@login_required
 def logout(request):
     log_out(request)
     return redirect(home)
@@ -38,3 +40,38 @@ def signup(request):
         'form':form
     }
     return render(request,'accounts/signup.html',context)
+
+@login_required
+def update(request):
+    if request.method == 'POST':
+        form = CstmChange(request.POST,instance=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect(home)
+    else:
+        form = CstmChange(instance=request.user)
+
+    context = {
+        'form':form
+    }
+    return render(request,'accounts/update.html',context)
+
+@login_required
+def delete(request):
+    request.user.delete()
+    return redirect(home)
+
+@login_required
+def change_password(request):
+    if request.method == 'POST':
+        form = PasswordChangeForm(request.user,request.POST)
+        if form.is_valid():
+            update_session_auth_hash(request,form.save())
+            return redirect(home)
+    else:
+        form = PasswordChangeForm(request.user)
+
+    context = {
+        'form':form
+    }
+    return render(request,'accounts/password.html',context)
