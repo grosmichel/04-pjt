@@ -1,8 +1,11 @@
 from django.shortcuts import render,redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login as log_in, logout as log_out
+from .forms import CstmCreate, CstmChange
 
-home = '/'
+# url
+home = '/admin'
+
 # Create your views here.
 def login(request):
     if request.method == 'POST':
@@ -16,4 +19,22 @@ def login(request):
     context = {
         'form':form
     }
-    return render(request,'login.html',context)
+    return render(request,'accounts/login.html',context)
+
+def logout(request):
+    log_out(request)
+    return redirect(home)
+
+def signup(request):
+    if request.method == 'POST':
+        form = CstmCreate(request.POST)
+        if form.is_valid():
+            log_in(request,form.save())
+            return redirect(home)
+    else:
+        form = CstmCreate()
+
+    context = {
+        'form':form
+    }
+    return render(request,'accounts/signup.html',context)
